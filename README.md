@@ -127,13 +127,9 @@ Una vez arriba:
 
 ## 🔑 Credenciales de Desarrollo
 
-> ⚠️ Solo para entorno local. No usar en producción.
-
-| Campo | Valor |
-|-------|-------|
-| Usuario | `house` |
-| Contraseña | `House@2026!` |
-| Rol | `MEDICO` |
+> ⚠️ Las credenciales se configuran mediante variables de entorno.
+> Para el entorno local, consulta `docker-compose.override.example.yml`.
+> En producción, define las variables en tu plataforma de despliegue (Railway, etc).
 
 ---
 
