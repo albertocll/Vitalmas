@@ -20,6 +20,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: vitalmas-frontend
+    environment:
+      BACKEND_URL: http://backend:8080
     ports:
       - "5173:80"
     depends_on:
