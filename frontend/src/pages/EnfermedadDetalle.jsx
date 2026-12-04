@@ -93,21 +93,42 @@ export default function EnfermedadDetalle() {
           <div className="rounded-xl border border-slate-800/70 bg-slate-950/40 p-4">
             <p className="text-sm text-slate-400">Nivel de riesgo</p>
             <p className="mt-1 font-medium text-slate-200">
-              {item.nivelRiesgo || '—'}
+              {item.nivelRiesgo
+                ? item.nivelRiesgo.charAt(0) + item.nivelRiesgo.slice(1).toLowerCase()
+                : '—'}
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-800/70 bg-slate-950/40 p-4">
-            <p className="text-sm text-slate-400">Código</p>
-            <p className="mt-1 font-medium text-slate-200">{item.codigo || '—'}</p>
+            <p className="text-sm text-slate-400">Requiere operación</p>
+            <p className="mt-1 font-medium text-slate-200">{item.operar ? 'Sí' : 'No'}</p>
           </div>
         </div>
 
+        <div className="mt-4 rounded-xl border border-slate-800/70 bg-slate-950/40 p-4">
+          <p className="text-sm text-slate-400">Tratamiento</p>
+          <p className="mt-1 text-slate-200">{item.tratamiento || 'Sin tratamiento registrado.'}</p>
+        </div>
+
         <div className="mt-4">
-          <p className="text-sm text-slate-400">Descripción</p>
-          <p className="mt-1 text-slate-300">
-            {item.descripcion || 'Descripción no disponible.'}
-          </p>
+          <p className="text-sm text-slate-400">Síntomas</p>
+          {item.sintomas?.length ? (
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {[...item.sintomas]
+                .sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''))
+                .map((s) => (
+                  <li
+                    key={s.id ?? s.nombre}
+                    title={s.descripcion || undefined}
+                    className="rounded-full border border-cyan-900/60 bg-cyan-950/40 px-3 py-1 text-sm text-cyan-200"
+                  >
+                    {s.nombre}
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-slate-300">Sin síntomas registrados.</p>
+          )}
         </div>
 
         <div className="mt-6">

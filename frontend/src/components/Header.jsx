@@ -18,14 +18,17 @@ export default function Header({ displayName, onLogout }) {
           className="group flex select-none items-center gap-2"
         >
           <img
-            src="/brand/vitalmas-icon.png"
+            src="/brand/vitalmas-mark.svg"
             alt="Vitalmas"
-            className="h-10 w-10 md:h-12 md:w-12"
+            className="h-9 w-9 sm:hidden"
             loading="eager"
           />
-          <span className="hidden sm:inline font-semibold text-slate-200 group-hover:text-cyan-300 text-lg md:text-xl tracking-tight">
-            Vitalmas
-          </span>
+          <img
+            src="/brand/vitalmas-logo.svg"
+            alt="Vitalmas"
+            className="hidden h-9 w-auto sm:block md:h-10"
+            loading="eager"
+          />
         </Link>
 
         {/* Estado + Nav */}
