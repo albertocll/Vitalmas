@@ -2,7 +2,7 @@
 // Uso: CAPTURA_USER=... CAPTURA_PASS=... node docs/capturas/capturas.cjs docs/img
 const { chromium } = require("playwright");
 
-const BASE = process.env.CAPTURA_URL || "http://localhost:4173";
+const BASE = process.env.CAPTURA_URL || "http://localhost:5173";
 const OUT = process.argv[2] || "docs/img";
 const USER = process.env.CAPTURA_USER;
 const PASS = process.env.CAPTURA_PASS;
