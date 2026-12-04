@@ -7,9 +7,9 @@ export default function Inicio() {
       <section className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8 md:p-10 backdrop-blur">
         <div className="mx-auto max-w-3xl text-center">
           <img
-            src="/brand/vitalmas-logotype.png"
+            src="/brand/vitalmas-logo.svg"
             alt="Vitalmas"
-            className="mx-auto mb-5 h-16 md:h-20 select-none"
+            className="mx-auto mb-5 h-14 md:h-16 w-auto select-none"
             loading="eager"
           />
           <h1 className="sr-only">Vitalmas</h1>
