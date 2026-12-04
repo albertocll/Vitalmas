@@ -8,12 +8,6 @@ const USER = process.env.CAPTURA_USER;
 const PASS = process.env.CAPTURA_PASS;
 
 async function entrar(page) {
-  page.on("response", async (r) => {
-    if (r.url().includes("/api/auth/login")) {
-      const req = r.request();
-      console.log("login", r.status(), "origin:", req.headers()["origin"] ?? "-", (await r.text()).slice(0, 200));
-    }
-  });
   await page.goto(`${BASE}/login`);
   await page.fill("#usuario", USER);
   await page.fill("#password", PASS);
