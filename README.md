@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="frontend/public/brand/vitalmas-logo.svg" alt="Vitalmas" height="72">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/brand/vitalmas-logo.svg">
+    <img src="frontend/public/brand/vitalmas-logo-light.svg" alt="Vitalmas" height="72">
+  </picture>
 </p>
 
 > **Gestión clínica para consultas privadas pequeñas.** Catálogo de enfermedades con síntomas y nivel de riesgo, fichas de médicos y pacientes, y citas, detrás de un login con JWT.
