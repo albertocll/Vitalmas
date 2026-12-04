@@ -71,6 +71,10 @@ jobs:
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-inter >/dev/null
+          mkdir -p ~/.config/fontconfig
+          printf '<?xml version="1.0"?><fontconfig><alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f >/dev/null
           cd "$GITHUB_WORKSPACE"
           NODE_PATH=/tmp/pw/node_modules CAPTURA_USER=dra.martin node docs/capturas/capturas.cjs docs/img
       - name: Diagnóstico
