@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Button from "../components/ui/Button.jsx";
 import TextInput from "../components/ui/TextInput.jsx";
 
-export default function Login() {
+export default function Login({ onLogin }) {
   const [usuario, setUsuario] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,10 +23,9 @@ export default function Login() {
         setError("Credenciales inválidas");
         return;
       }
-      sessionStorage.setItem("auth", JSON.stringify({
-        token,
-        usuario: { usuario }
-      }));
+      const authData = { token, usuario: { usuario } };
+      sessionStorage.setItem("auth", JSON.stringify(authData));
+      onLogin?.(authData);
 
       const from = location.state?.from;
       const to = from
