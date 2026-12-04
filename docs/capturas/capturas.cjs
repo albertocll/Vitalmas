@@ -12,7 +12,13 @@ async function entrar(page) {
   await page.fill("#usuario", USER);
   await page.fill("#password", PASS);
   await page.click('button[type="submit"]');
-  await page.waitForURL(/enfermedades/, { timeout: 15000 });
+  try {
+    await page.waitForURL(/enfermedades/, { timeout: 15000 });
+  } catch (e) {
+    console.error("URL tras el login:", page.url());
+    console.error("Texto de la página:", (await page.innerText("body")).slice(0, 500));
+    throw e;
+  }
   await page.waitForSelector("ul li a");
 }
 

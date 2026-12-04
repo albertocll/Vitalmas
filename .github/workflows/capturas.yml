@@ -73,6 +73,16 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
           cd "$GITHUB_WORKSPACE"
           NODE_PATH=/tmp/pw/node_modules CAPTURA_USER=dra.martin node docs/capturas/capturas.cjs docs/img
+      - name: Diagnóstico
+        if: failure()
+        run: |
+          curl -s -o /dev/null -w "login directo al backend: %{http_code}\n" -H 'Content-Type: application/json' \
+            -d "{\"usuario\":\"dra.martin\",\"password\":\"$CAPTURA_PASS\"}" localhost:8080/api/auth/login || true
+          curl -s -o /dev/null -w "login por el proxy de vite: %{http_code}\n" -H 'Content-Type: application/json' \
+            -d "{\"usuario\":\"dra.martin\",\"password\":\"$CAPTURA_PASS\"}" localhost:4173/api/auth/login || true
+          psql -h localhost -U vitalmas -d vitalmas -c "select usuario, rol, enabled, left(password,4) from usuario;" || true
+          grep -iE "error|exception|warn" /tmp/backend.log | grep -v "show-sql" | tail -30 || true
+          tail -20 /tmp/frontend.log || true
       - name: Subir capturas a la rama
         if: github.event_name != 'pull_request'
         run: |
