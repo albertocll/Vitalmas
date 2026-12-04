@@ -39,9 +39,6 @@ async function foto(page, nombre) {
   });
   const page = await escritorio.newPage();
 
-  await page.goto(`${BASE}/inicio`);
-  await foto(page, "inicio");
-
   await page.goto(`${BASE}/login`);
   await foto(page, "login");
 
