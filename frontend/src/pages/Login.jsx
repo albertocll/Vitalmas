@@ -46,7 +46,7 @@ export default function Login({ onLogin }) {
   const errorId = "login-error";
 
   return (
-    <div className="mt-16 grid w-full place-items-center px-4">
+    <div className="mt-16 grid w-full grid-cols-[minmax(0,1fr)] place-items-center px-4">
       <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur">
         <h2 className="mb-2 text-xl font-semibold">Ingresar (Médico)</h2>
 
