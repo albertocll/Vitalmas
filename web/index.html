@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitalmas · gestión clínica para consultas pequeñas</title>
+<meta name="description" content="Aplicación web open source para clínicas privadas pequeñas: catálogo de enfermedades con riesgo, tratamiento y síntomas, API de médicos, pacientes y citas, y login con JWT. Spring Boot, PostgreSQL y React.">
+<meta property="og:title" content="Vitalmas">
+<meta property="og:description" content="Gestión clínica para consultas pequeñas. Spring Boot, PostgreSQL y React. Pruébala en el navegador.">
+<meta property="og:image" content="https://albertocll.github.io/Vitalmas/img/mockup.png">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1220; --card: #111A2E; --line: #1E293B; --text: #F1F5F9;
+    --muted: #94A3B8; --accent: #06B6D4; --accent-soft: #67E8F9; --on: #0B1220;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; border-radius: 10px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .brand { font-family: "Space Grotesk", Inter, sans-serif; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .brand img { height: 30px; width: auto; display: block; }
+  .pulse { width: 64px; height: 18px; margin-left: 12px; }
+  .pulse path { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: latido 2.4s ease-out infinite; }
+  @keyframes latido { 60%, 100% { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse path { animation: none; stroke-dashoffset: 0; } html { scroll-behavior: auto; } }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; margin-left: 24px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 72px 0 96px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-soft); border: 1px solid #164E63; background: #082F49; padding: 6px 12px; border-radius: 999px; margin-bottom: 22px; }
+  h1 { font-size: clamp(40px, 6vw, 66px); line-height: 1.03; letter-spacing: -.03em; font-weight: 700; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); font-size: 19px; margin: 22px 0 32px; max-width: 34em; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--card); transition: transform .15s, border-color .15s; }
+  .btn:hover { transform: translateY(-2px); border-color: #334155; }
+  .btn.main { background: var(--accent); color: var(--on); border-color: var(--accent); }
+  .btn svg { width: 18px; height: 18px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  .note code { color: var(--accent-soft); }
+
+  .phone { position: relative; width: 384px; height: 790px; margin: 0 auto; border-radius: 48px; background: #020617; padding: 12px; box-shadow: 0 0 0 2px var(--line), 0 40px 90px rgba(6,182,212,.12), 0 30px 60px rgba(0,0,0,.6); }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 38px; display: block; background: var(--bg); }
+  .phone .label { position: absolute; bottom: -38px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.02em; line-height: 1.1; font-weight: 700; margin-bottom: 14px; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 40em; margin-bottom: 48px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .card .n { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .1em; }
+  .card h3 { font-size: 19px; margin: 10px 0 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .shots figure { text-align: center; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { padding: 26px; border-radius: 20px; border: 1px dashed #334155; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--on); font-weight: 800; margin-bottom: 16px; }
+  .step h3 { font-size: 18px; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: #172033; padding: 2px 6px; border-radius: 6px; word-break: break-word; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { padding: 10px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .chip b { color: var(--accent); font-weight: 700; }
+
+  .final { text-align: center; }
+  .final .sub { margin: 0 auto 32px; }
+  .final .ctas { justify-content: center; }
+  .qr { margin: 40px auto 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .qr img { width: 180px; height: 180px; border-radius: 18px; }
+  .qr p { color: var(--muted); font-size: 14px; max-width: 300px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 0 80px; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 420px) { .phone { width: 100%; max-width: 384px; height: 720px; } .wrap { padding: 0 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Vitalmas, inicio de la página">
+      <img src="img/vitalmas-logo.svg" alt="Vitalmas">
+      <svg class="pulse" viewBox="0 0 64 18" aria-hidden="true"><path d="M1 9h18l4-6 6 12 4-6h30"/></svg>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#que-hace">Qué hace</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#como">Cómo arrancarla</a>
+      <a href="https://github.com/albertocll/Vitalmas">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="tag">Open source · Spring Boot + React</span>
+        <h1>La consulta,<br><span>en orden.</span></h1>
+        <p class="lead">Una aplicación web para clínicas privadas pequeñas, de 1 a 10 médicos. Un catálogo de 126 enfermedades con su nivel de riesgo, tratamiento y síntomas, una API de médicos, pacientes y citas, y acceso con usuario, contraseña y token JWT.</p>
+        <div class="ctas">
+          <a class="btn main" href="demo/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Probar la demo
+          </a>
+          <a class="btn" href="https://github.com/albertocll/Vitalmas">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+            Código
+          </a>
+        </div>
+        <p class="note">La demo corre entera en tu navegador con datos de ejemplo. Entra con <code>demo</code> / <code>demo</code> o con el botón de la propia demo.</p>
+      </div>
+      <div>
+        <div class="phone">
+          <iframe src="demo/" title="Demo de Vitalmas" loading="lazy"></iframe>
+          <div class="label">Esto es la demo real. Tócala.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="que-hace">
+    <div class="wrap">
+      <h2>Lo que hace, sin rodeos</h2>
+      <p class="sub">Pensada para el día a día de una consulta pequeña, que suele tener la información repartida entre hojas de cálculo y papel.</p>
+      <div class="grid">
+        <div class="card"><div class="n">01</div><h3>126 enfermedades</h3><p>Cada una con su nivel de riesgo, si requiere operación y el tratamiento habitual. Son los datos iniciales de la propia app.</p></div>
+        <div class="card"><div class="n">02</div><h3>Búsqueda al vuelo</h3><p>Escribes y el listado se filtra mientras tecleas. El riesgo alto, moderado o bajo se ve por color.</p></div>
+        <div class="card"><div class="n">03</div><h3>Ficha de cada enfermedad</h3><p>Riesgo, operación, tratamiento y síntomas asociados en una sola pantalla.</p></div>
+        <div class="card"><div class="n">04</div><h3>Médicos, pacientes y citas</h3><p>En la API: alta, edición, baja, historial de citas de cada uno y DNI validado en el servidor. Sus pantallas son lo siguiente.</p></div>
+        <div class="card"><div class="n">05</div><h3>Login con JWT y roles</h3><p>Contraseñas con BCrypt y dos roles: <code>MEDICO</code> para el trabajo clínico y <code>ADMIN</code> para usuarios y estadísticas.</p></div>
+        <div class="card"><div class="n">06</div><h3>Un comando y arranca</h3><p>Base de datos, backend y frontend se levantan juntos con Docker Compose. No hace falta tener Java ni Node.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas">
+    <div class="wrap">
+      <h2>Así se ve</h2>
+      <p class="sub">Oscuro, con el cian de la marca y nada que no se use. Capturas de la app con su backend y su base de datos.</p>
+      <div class="shots">
+        <figure><img src="img/enfermedades.png" alt="Listado de enfermedades con su nivel de riesgo" width="2880" height="1800" loading="lazy"><figcaption>Listado</figcaption></figure>
+        <figure><img src="img/detalle.png" alt="Ficha de una enfermedad con tratamiento y síntomas" width="2880" height="1800" loading="lazy"><figcaption>Ficha</figcaption></figure>
+        <figure><img src="img/busqueda.png" alt="Búsqueda de enfermedades por nombre" width="2880" height="1800" loading="lazy"><figcaption>Búsqueda</figcaption></figure>
+        <figure><img src="img/swagger.png" alt="Documentación de la API en Swagger UI" width="2880" height="1800" loading="lazy"><figcaption>API documentada en Swagger</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <h2>Cómo arrancarla</h2>
+      <p class="sub">Con Docker Desktop en marcha, tres comandos y la tienes en <code>localhost:5173</code>.</p>
+      <div class="steps">
+        <div class="step"><h3>Clona el repositorio</h3><p><code>git clone https://github.com/albertocll/Vitalmas.git</code></p></div>
+        <div class="step"><h3>Prepara tu configuración</h3><p>Copia <code>docker-compose.override.example.yml</code> como <code>docker-compose.override.yml</code> y cambia la clave JWT de ejemplo.</p></div>
+        <div class="step"><h3>Levántala</h3><p><code>docker compose up -d --build</code>. PostgreSQL usa el puerto 5433 para no chocar con otro que ya tengas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Con qué está hecha</h2>
+      <p class="sub">Backend en Java, frontend en React y todo dentro de contenedores. El CI compila y pasa los tests en cada pull request.</p>
+      <div class="stack">
+        <span class="chip"><b>Java</b> 21</span>
+        <span class="chip"><b>Spring Boot</b> 3.5</span>
+        <span class="chip">Spring Security</span>
+        <span class="chip">Spring Data JPA</span>
+        <span class="chip"><b>PostgreSQL</b> 16</span>
+        <span class="chip">JWT</span>
+        <span class="chip">BCrypt</span>
+        <span class="chip">OpenAPI y Swagger UI</span>
+        <span class="chip">JUnit 5 y Mockito</span>
+        <span class="chip"><b>React</b> 19</span>
+        <span class="chip"><b>Vite</b> 7</span>
+        <span class="chip">Tailwind CSS 4</span>
+        <span class="chip">nginx</span>
+        <span class="chip"><b>Docker</b> Compose</span>
+        <span class="chip">GitHub Actions</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Siguiente parada<span style="color:var(--accent)">…</span></h2>
+      <p class="sub">Blindaje de seguridad con Spring Boot 4.1 y las pantallas de médicos, pacientes, agenda de citas y estadísticas. Licencia MIT.</p>
+      <div class="ctas">
+        <a class="btn main" href="demo/">Probar la demo</a>
+        <a class="btn" href="https://github.com/albertocll/Vitalmas">Ver en GitHub</a>
+      </div>
+      <div class="qr">
+        <img src="img/qr-demo.png" alt="Código QR que abre la demo de Vitalmas" width="180" height="180">
+        <p>¿Estás en el ordenador? Escanea con el móvil y se abre la demo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hecha por <a href="https://github.com/albertocll">Alberto Claros López</a> · Sevilla</span>
+    <span>Demo con datos de ejemplo ficticios. No es para uso clínico real.</span>
+  </div>
+</footer>
+
+</body>
+</html>
