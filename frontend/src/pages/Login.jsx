@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { login } from "../api";
+import { DEMO, login } from "../api";
 import { useNavigate, useLocation } from "react-router-dom";
 import Button from "../components/ui/Button.jsx";
 import TextInput from "../components/ui/TextInput.jsx";
@@ -12,8 +12,7 @@ export default function Login({ onLogin }) {
   const nav = useNavigate();
   const location = useLocation();
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const entrar = async (usuario, password) => {
     if (loading) return;
     setError("");
     setLoading(true);
@@ -39,12 +38,35 @@ export default function Login({ onLogin }) {
     }
   };
 
+  const onSubmit = (e) => {
+    e.preventDefault();
+    entrar(usuario, password);
+  };
+
   const errorId = "login-error";
 
   return (
-    <div className="mt-16 grid w-full place-items-center px-4">
+    <div className="mt-16 grid w-full grid-cols-[minmax(0,1fr)] place-items-center px-4">
       <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur">
         <h2 className="mb-2 text-xl font-semibold">Ingresar (Médico)</h2>
+
+        {DEMO && (
+          <div className="mb-5 rounded-xl border border-cyan-900/60 bg-cyan-950/30 p-4">
+            <p className="text-sm text-slate-300">
+              Esto es una demo con datos de ejemplo. Usuario <code className="text-cyan-300">demo</code> y
+              contraseña <code className="text-cyan-300">demo</code>, o entra directamente.
+            </p>
+            <Button
+              type="button"
+              variant="primary"
+              disabled={loading}
+              className="mt-3 h-10 w-full font-semibold"
+              onClick={() => entrar("demo", "demo")}
+            >
+              Entrar como demo
+            </Button>
+          </div>
+        )}
 
         <form
           onSubmit={onSubmit}

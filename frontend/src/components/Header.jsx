@@ -18,13 +18,13 @@ export default function Header({ displayName, onLogout }) {
           className="group flex select-none items-center gap-2"
         >
           <img
-            src="/brand/vitalmas-mark.svg"
+            src={`${import.meta.env.BASE_URL}brand/vitalmas-mark.svg`}
             alt="Vitalmas"
             className="h-9 w-9 sm:hidden"
             loading="eager"
           />
           <img
-            src="/brand/vitalmas-logo.svg"
+            src={`${import.meta.env.BASE_URL}brand/vitalmas-logo.svg`}
             alt="Vitalmas"
             className="hidden h-9 w-auto sm:block md:h-10"
             loading="eager"
