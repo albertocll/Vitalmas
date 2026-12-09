@@ -8,6 +8,8 @@ import Inicio from "./pages/Inicio.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Header from "./components/Header.jsx";
+import DemoBanner from "./components/DemoBanner.jsx";
+import { DEMO } from "./api.js";
 
 function getAuth() {
   try {
@@ -47,6 +49,7 @@ export default function App() {
         Saltar al contenido
       </a>
 
+      {DEMO && <DemoBanner />}
       <Header displayName={displayName} onLogout={handleLogout} />
 
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4">
@@ -57,7 +60,14 @@ export default function App() {
                 ? <Navigate to="/enfermedades" replace />
                 : <Navigate to="/login" replace />
             } />
-            <Route path="enfermedades" element={<Home />} />
+            <Route
+              path="enfermedades"
+              element={
+                <ProtectedRoute>
+                  <Home />
+                </ProtectedRoute>
+              }
+            />
             <Route path="inicio" element={<Inicio />} />
             <Route
               path="enfermedad/:nombre"

@@ -1,5 +1,17 @@
 const BASE = import.meta.env.VITE_API_BASE || "/api"
 
+// En la demo (VITE_DEMO=true) las peticiones las contesta src/demo en el navegador.
+// La comprobación se resuelve al compilar, así que el build normal no incluye la demo.
+export const DEMO = import.meta.env.VITE_DEMO === "true"
+
+async function http(url, init) {
+  if (DEMO) {
+    const { demoFetch } = await import("./demo/api.js")
+    return demoFetch(url, init)
+  }
+  return fetch(url, init)
+}
+
 function getToken() {
   try {
     const auth = JSON.parse(sessionStorage.getItem("auth") || "null");
@@ -15,7 +27,7 @@ function authHeaders() {
 }
 
 export async function login(usuario, password) {
-  const res = await fetch(`${BASE}/auth/login`, {
+  const res = await http(`${BASE}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ usuario, password })
@@ -26,9 +38,9 @@ export async function login(usuario, password) {
   return data.token
 }
 
-export async function listarEnfermedades(q) {
+export async function listarEnfermedades() {
   const url = `${BASE}/enfermedades?size=300`
-  const res = await fetch(url, {
+  const res = await http(url, {
     headers: authHeaders()
   })
   if (!res.ok) throw new Error("Error listando enfermedades")
@@ -37,7 +49,7 @@ export async function listarEnfermedades(q) {
 }
 
 export async function getEnfermedad(nombre) {
-  const res = await fetch(`${BASE}/enfermedades/${encodeURIComponent(nombre)}`, {
+  const res = await http(`${BASE}/enfermedades/${encodeURIComponent(nombre)}`, {
     headers: authHeaders()
   })
   if (res.status === 404) return null
@@ -46,7 +58,7 @@ export async function getEnfermedad(nombre) {
 }
 
 export async function listarSintomas(nombre) {
-  const res = await fetch(`${BASE}/enfermedades/${encodeURIComponent(nombre)}/sintomas`, {
+  const res = await http(`${BASE}/enfermedades/${encodeURIComponent(nombre)}/sintomas`, {
     headers: authHeaders()
   })
   if (!res.ok) throw new Error("Error listando síntomas")
